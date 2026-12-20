@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيقي AI | مساعدك الذكي</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  background: #111a30;
+  text-align: center;
+  border-bottom: 1px solid #263653;
+}
+
+header h1 {
+  color: #43e6a0;
+  font-size: 28px;
+}
+
+header p {
+  color: #b7c3d8;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.welcome h2 {
+  color: #43e6a0;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #c3cce0;
+  line-height: 1.8;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.menu button {
+  padding: 18px 10px;
+  border: 1px solid #344563;
+  background: #17233d;
+  color: white;
+  border-radius: 14px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.menu button:active {
+  background: #1d795b;
+}
+
+.section {
+  display: none;
+  background: #121c32;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.section.active {
+  display: block;
+}
+
+.section h3 {
+  color: #43e6a0;
+  margin-bottom: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #40516e;
+  background: #0b1020;
+  color: white;
+  font-size: 16px;
+}
+
+.action {
+  background: #21bd80;
+  color: #071b15;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+#messages {
+  height: 230px;
+  overflow-y: auto;
+  background: #0b1020;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+.message {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #1b2b46;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8c9ab3;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>رفيقي AI 🤖</h1>
+  <p>رفيقك الذكي في كل خطوة</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+  <h2>أهلاً بك في رفيقي ❤️</h2>
+  <p>
+    أنا رفيقي، مساعدك الذكي.
+    يمكنني مساعدتك في التعلم والعمل
+    والإجابة عن أسئلتك.
+  </p>
+</div>
+
+<div class="menu">
+  <button onclick="showSection('chat')">💬 المحادثة</button>
+  <button onclick="showSection('education')">📚 التعليم</button>
+  <button onclick="showSection('jobs')">💼 الوظائف</button>
+  <button onclick="showSection('voice')">🎤 المحادثة الصوتية</button>
+</div>
+
+<div id="chat" class="section active">
+  <h3>💬 تحدث مع رفيقي</h3>
+
+  <div id="messages">
+    <div class="message">
+      رفيقي: مرحباً! كيف يمكنني مساعدتك اليوم؟ 😊
+    </div>
+  </div>
+
+  <input id="question" placeholder="اكتب رسالتك هنا...">
+
+  <button class="action" onclick="sendMessage()">إرسال</button>
+</div>
+
+<div id="education" class="section">
+  <h3>📚 رفيقي للتعليم</h3>
+  <p>اكتب الموضوع الذي تريد تعلمه.</p>
+  <input id="lesson" placeholder="مثلاً: تعلم اللغة الإنجليزية">
+  <button class="action" onclick="learn()">ابدأ التعلم</button>
+  <div id="lessonResult" class="message"></div>
+</div>
+
+<div id="jobs" class="section">
+  <h3>💼 رفيقي للوظائف</h3>
+  <p>اكتب المجال الذي تبحث فيه عن عمل.</p>
+  <input id="job" placeholder="مثلاً: وظائف المنظمات">
+  <button class="action" onclick="findJobs()">بحث</button>
+  <div id="jobResult" class="message"></div>
+</div>
+
+<div id="voice" class="section">
+  <h3>🎤 المحادثة الصوتية</h3>
+  <p>اضغط على الزر وتحدث، إذا كان متصفحك يدعم التعرف على الصوت.</p>
+  <button class="action" onclick="startVoice()">🎙️ تحدث الآن</button>
+  <p id="voiceResult" class="message"></p>
+  <button class="action" onclick="speakText()">🔊 استمع إلى رفيقي</button>
+</div>
+
+</div>
+
+<footer>
+  رفيقي AI © 2026
+  <br>
+  صُنع ليكون رفيقك في التعلم والحياة.
+</footer>
+
+<script>
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+}
+
+function addMessage(text) {
+  const messages = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'message';
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function reply(text) {
+  const q = text.toLowerCase();
+
+  if (q.includes('مرحبا') || q.includes('السلام')) {
+    return 'أهلاً وسهلاً بك! سعيد بوجودك. كيف أساعدك؟ 😊';
+  }
+
+  if (q.includes('اسمك')) {
+    return 'أنا رفيقي AI، مساعدك الذكي.';
+  }
+
+  if (q.includes('تعلم') || q.includes('دراسة')) {
+    return 'التعلم خطوة جميلة! أخبرني بالمادة التي تريد دراستها.';
+  }
+
+  if (q.includes('وظيفة') || q.includes('عمل')) {
+    return 'يمكنني مساعدتك في معرفة طرق البحث عن الوظائف وتجهيز سيرتك الذاتية.';
+  }
+
+  return 'شكراً على رسالتك! أنا حالياً في نسختي التجريبية. سأحتاج إلى ربط خدمة ذكاء اصطناعي لأجيب عن الأسئلة المختلفة.';
+}
+
+function sendMessage() {
+  const input = document.getElementById('question');
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  addMessage('أنت: ' + value);
+  addMessage('رفيقي: ' + reply(value));
+
+  input.value = '';
+}
+
+function learn() {
+  const value = document.getElementById('lesson').value.trim();
+
+  document.getElementById('lessonResult').textContent =
+    value ? 'رفيقي: اخترت تعلم ' + value +
+    '. في النسخة القادمة سنضيف دروساً تفاعلية واختبارات.' :
+    'اكتب موضوع التعلم أولاً.';
+}
+
+function findJobs() {
+  const value = document.getElementById('job').value.trim();
+
+  document.getElementById('jobResult').textContent =
+    value ? 'رفيقي: مجال البحث هو ' + value +
+    '. هذه نسخة تجريبية وليست نتائج وظائف حقيقية.' :
+    'اكتب مجال الوظيفة أولاً.';
+}
+
+let lastVoice = '';
+
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById('voiceResult').textContent =
+      'متصفحك لا يدعم التعرف على الصوت. جرب متصفحاً آخر.';
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'ar-SA';
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    lastVoice = event.results[0][0].transcript;
+    document.getElementById('voiceResult').textContent =
+      'أنت قلت: ' + lastVoice;
+  };
+
+  recognition.onerror = function() {
+    document.getElementById('voiceResult').textContent =
+      'تعذر التعرف على الصوت. تحقق من إذن الميكروفون.';
+  };
+}
+
+function speakText() {
+  if (!('speechSynthesis' in window)) {
+    alert('المتصفح لا يدعم القراءة الصوتية.');
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(
+    lastVoice || 'مرحباً، أنا رفيقي، كيف يمكنني مساعدتك؟'
+  );
+
+  speech.lang = 'ar-SA';
+  speechSynthesis.speak(speech);
+}
+
+</script>
+
+</body>
+</html>
+
+<br>
+<hr style="border:1px solid #344563; margin:15px 0;">
+<p style="color:#43e6a0; font-size:16px;">
+المؤسس والمطور: البراء إبراهيم حسن
+</p>
+<p style="color:#8c9ab3; font-size:13px;">
+Founder & Developer
+</p>
+
+async function sendMessage() {
+  const input = document.getElementById('question');
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  addMessage('أنت: ' + value);
+  input.value = '';
+
+  const messages = document.getElementById('messages');
+  const loading = document.createElement('div');
+
+  loading.className = 'message';
+  loading.textContent = 'رفيقي يفكر... 🤔';
+  messages.appendChild(loading);
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: value
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error('تعذر الاتصال');
+    }
+
+    const data = await response.json();
+    loading.textContent = 'رفيقي: ' + data.reply;
+
+  } catch (error) {
+    loading.textContent =
+      'رفيقي: لم أتمكن من الاتصال بالذكاء الاصطناعي. حاول لاحقاً.';
+  }
+}
+
